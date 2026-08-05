@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kamus Indonesia - Jawa Klasik</title>
+    <style>
+        /* --- RESET & BASIC STYLES --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Georgia', 'Times New Roman', serif;
+        }
+
+        body {
+            background-color: #1a1008;
+            color: #3d2b1f;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* --- CONTAINER UTAMA NUANSA KLASIK --- */
+        .container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            background: #f4e8c1; /* Warna kertas perkamen kuno */
+            border: 8px double #5c3a21;
+            border-radius: 12px;
+            padding: 30px 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+            overflow: hidden;
+        }
+
+        /* --- WATERMARK WAYANG TRANSPARAN --- */
+        .container::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80%;
+            height: 80%;
+            background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Wayang_Kulit_Gatotkaca.svg/512px-Wayang_Kulit_Gatotkaca.svg.png');
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: contain;
+            opacity: 0.12; /* Transparansi Wayang */
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .content {
+            position: relative;
+            z-index: 2; /* Agar konten teks di atas gambar wayang */
+        }
+
+        /* --- HEADER & BORDER ORNAMEN --- */
+        h1 {
+            text-align: center;
+            color: #4a2810;
+            font-size: 1.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            border-bottom: 2px solid #8c5a2b;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.5);
+        }
+
+        h2 {
+            font-size: 1.2rem;
+            color: #5c3a21;
+            margin-bottom: 10px;
+            border-left: 4px solid #8c5a2b;
+            padding-left: 8px;
+        }
+
+        /* --- SEKSI FORM & INPUT --- */
+        .section {
+            background: rgba(255, 255, 255, 0.4);
+            border: 1px solid #d4c39b;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        label {
+            font-weight: bold;
+            font-size: 0.95rem;
+            color: #3d2b1f;
+        }
+
+        input[type="text"] {
+            padding: 10px;
+            border: 1px solid #8c5a2b;
+            border-radius: 4px;
+            background-color: #faf6e9;
+            font-size: 1rem;
+            color: #2b1a0e;
+            outline: none;
+        }
+
+        input[type="text"]:focus {
+            border-color: #4a2810;
+            box-shadow: 0 0 5px rgba(140, 90, 43, 0.5);
+        }
+
+        /* --- TOMBOL UNTUK AKSI --- */
+        button {
+            background: linear-gradient(to bottom, #8c5a2b, #5c3a21);
+            color: #f4e8c1;
+            border: none;
+            padding: 10px 18px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.3s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        button:hover {
+            background: linear-gradient(to bottom, #6d441f, #3e2412);
+        }
+
+        /* --- HASIL PENCARIAN & PESAN --- */
+        .result-box {
+            margin-top: 10px;
+            padding: 12px;
+            background-color: #ebdcb1;
+            border-radius: 4px;
+            border-left: 4px solid #8c5a2b;
+            font-size: 1.05rem;
+            min-height: 48px;
+            display: flex;
+            align-items: center;
+        }
+
+        .text-success {
+            color: #2e5a1c;
+            font-weight: bold;
+        }
+
+        .text-error {
+            color: #8c1c1c;
+            font-style: italic;
+        }
+
+        .footer-text {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #735235;
+            margin-top: 15px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="content">
+            <h1>Kamus Indonesia - Jawa</h1>
+
+            <div class="section">
+                <h2>Pencarian Kata</h2>
+                <div class="input-group">
+                    <label for="inputCari">Masukkan Kata (Indonesia):</label>
+                    <input type="text" id="inputCari" placeholder="Contoh: makan, minum, rumah..." onkeyup="if(event.key==='Enter') cariKata()">
+                </div>
+                <button onclick="cariKata()">Cari Arti</button>
+
+                <div class="result-box" id="hasilCari">
+                    <span>Masukkan kata di atas untuk mencari terjemahan.</span>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Tambah Kosa Kata Baru</h2>
+                <div class="input-group">
+                    <label for="inputIndoBaru">Bahasa Indonesia:</label>
+                    <input type="text" id="inputIndoBaru" placeholder="Contoh: tidur">
+                </div>
+                <div class="input-group">
+                    <label for="inputJawaBaru">Bahasa Jawa:</label>
+                    <input type="text" id="inputJawaBaru" placeholder="Contoh: tilem">
+                </div>
+                <button onclick="tambahKata()">Simpan Kata Baru</button>
+                <div id="pesanTambah" style="margin-top: 8px; font-size: 0.9rem;"></div>
+            </div>
+
+            <div class="footer-text">
+                Matur Nuwun sampun nggunakaken Kamus Indonesia-Jawa.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data Awal Kamus (20 Kata dari C++)
+        const kamusAwal = [
+            { indo: "makan", jawa: "nedha" },
+            { indo: "minum", jawa: "ngombe" },
+            { indo: "tidur", jawa: "tilem" },
+            { indo: "mandi", jawa: "adus" },
+            { indo: "belajar", jawa: "sinau" },
+            { indo: "guru", jawa: "guru" },
+            { indo: "murid", jawa: "murid" },
+            { indo: "sekolah", jawa: "sekolahan" },
+            { indo: "rumah", jawa: "omah" },
+            { indo: "jalan", jawa: "dalan" },
+            { indo: "buku", jawa: "buku" },
+            { indo: "pena", jawa: "bolpen" },
+            { indo: "air", jawa: "banyu" },
+            { indo: "api", jawa: "geni" },
+            { indo: "matahari", jawa: "srengenge" },
+            { indo: "bulan", jawa: "rembulan" },
+            { indo: "ibu", jawa: "biyung" },
+            { indo: "ayah", jawa: "bapak" },
+            { indo: "adik", jawa: "adhi" },
+            { indo: "kakak", jawa: "mbakyu" }
+        ];
+
+        // Memuat data dari LocalStorage atau menggunakan data awal jika belum ada
+        function muatKamus() {
+            const simpanan = localStorage.getItem("kamusIndoJawa");
+            if (simpanan) {
+                return JSON.parse(simpanan);
+            } else {
+                localStorage.setItem("kamusIndoJawa", JSON.stringify(kamusAwal));
+                return kamusAwal;
+            }
+        }
+
+        let daftarKamus = muatKamus();
+
+        // Fungsi Cari Kata
+        function cariKata() {
+            const kataKunci = document.getElementById("inputCari").value.trim().toLowerCase();
+            const hasilDiv = document.getElementById("hasilCari");
+
+            if (kataKunci === "") {
+                hasilDiv.innerHTML = '<span class="text-error">Silakan masukkan kata yang ingin dicari.</span>';
+                return;
+            }
+
+            // Pencarian kata pada array
+            const temukan = daftarKamus.find(item => item.indo.toLowerCase() === kataKunci);
+
+            if (temukan) {
+                hasilDiv.innerHTML = `<span>Arti Bahasa Jawa: <strong class="text-success">${temukan.jawa}</strong></span>`;
+            } else {
+                hasilDiv.innerHTML = `<span class="text-error">Maaf, kata "<strong>${kataKunci}</strong>" tidak ditemukan.</span>`;
+            }
+        }
+
+        // Fungsi Tambah Kosa Kata Baru
+        function tambahKata() {
+            const inputIndo = document.getElementById("inputIndoBaru");
+            const inputJawa = document.getElementById("inputJawaBaru");
+            const pesanDiv = document.getElementById("pesanTambah");
+
+            const kataIndo = inputIndo.value.trim().toLowerCase();
+            const kataJawa = inputJawa.value.trim().toLowerCase();
+
+            if (kataIndo === "" || kataJawa === "") {
+                pesanDiv.innerHTML = '<span class="text-error">Kedua kolom input harus diisi!</span>';
+                return;
+            }
+
+            // Cek apakah kata sudah ada di dalam kamus
+            const indeks = daftarKamus.findIndex(item => item.indo.toLowerCase() === kataIndo);
+
+            if (indeks !== -1) {
+                // Perbarui jika kata sudah ada
+                daftarKamus[indeks].jawa = kataJawa;
+                pesanDiv.innerHTML = `<span class="text-success">Kata "<strong>${kataIndo}</strong>" diperbarui menjadi "<strong>${kataJawa}</strong>".</span>`;
+            } else {
+                // Tambahkan kata baru jika belum ada
+                daftarKamus.push({ indo: kataIndo, jawa: kataJawa });
+                pesanDiv.innerHTML = `<span class="text-success">Berhasil menambahkan: "<strong>${kataIndo}</strong>" = "<strong>${kataJawa}</strong>".</span>`;
+            }
+
+            // Simpan pembaruan ke LocalStorage
+            localStorage.setItem("kamusIndoJawa", JSON.stringify(daftarKamus));
+
+            // Reset input
+            inputIndo.value = "";
+            inputJawa.value = "";
+        }
+    </script>
+</body>
+</html>
